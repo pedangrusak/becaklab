@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BecakLab — Playground Joebecak</title>
+<meta name="description" content="BecakLab: tempat main-main, uji coba, dan prototipe Joebecak sebelum jadi project serius.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+body{background:#fff8ea;color:#33270f;overflow-x:hidden;transition:background .5s}
+header{padding:16px clamp(18px,5vw,52px);display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:Sora;font-weight:800;font-size:24px}.logo span{color:#d97706}
+.hero{text-align:center;padding:56px 20px 8px;max-width:820px;margin:auto}
+.badge{display:inline-block;background:#fff;border:2px solid #f3dfae;color:#92600a;font-weight:800;font-size:12.5px;padding:7px 16px;border-radius:999px}
+.hero h1{font-family:Sora;font-size:clamp(38px,7vw,64px);letter-spacing:-1.2px;line-height:1.05;margin:20px 0 14px}
+.hero h1 span{color:#d97706}.hero p{color:#7a6428;font-size:17px;line-height:1.7}
+.road{font-size:34px;letter-spacing:8px;margin:26px 0 4px;animation:ride 3.2s ease-in-out infinite}
+@keyframes ride{0%,100%{transform:translateX(-26px)}50%{transform:translateX(26px)}}
+.grid{max-width:1040px;margin:34px auto 20px;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:#fff;border:2px solid #f3dfae;border-radius:22px;padding:24px;box-shadow:0 10px 26px rgba(180,130,0,.10);transition:.25s}
+.card:hover{transform:translateY(-5px) rotate(-.4deg);border-color:#f59e0b}
+.big{font-size:48px}.card h3{font-family:Sora;margin:12px 0 7px;font-size:20px}
+.card p{color:#7a6428;font-size:14.5px;line-height:1.65}
+.btn{margin-top:16px;background:linear-gradient(92deg,#f59e0b,#f97316);color:#fff;font-weight:800;padding:12px 22px;border-radius:13px;border:0;cursor:pointer;font-size:14.5px;box-shadow:0 8px 20px rgba(245,158,11,.35)}
+.btn:hover{transform:translateY(-2px)}
+.out{font-weight:900;color:#b45309;margin-left:10px}
+footer{text-align:center;color:#a68a45;padding:36px 20px;font-size:13.5px}
+</style></head><body>
+<header><div class="logo">Becak<span>Lab</span> 🛺</div><div style="color:#a68a45;font-size:13px;font-weight:700">becaklab.my.id</div></header>
+<section class="hero"><span class="badge">🛺 Playground & Ruang Uji</span>
+<h1>Becak boleh pelan,<br><span>idenya jangan.</span></h1>
+<p>Tempat Joebecak main-main dan uji coba: eksperimen kecil, ide iseng, dan prototipe sebelum naik kelas jadi project serius di SimLab.</p>
+<div class="road">🛺💨</div></section>
+<main class="grid">
+<article class="card"><div class="big" id="dice">🎲</div><h3>Lempar Dadu</h3><p>Uji keberuntunganmu hari ini. Enam berarti gas terus.</p>
+<button class="btn" onclick="roll()">Lempar!</button><span class="out" id="diceOut"></span></article>
+<article class="card"><div class="big">🎨</div><h3>Ganti Suasana</h3><p>Satu klik, warna latar halaman berganti. Kecil-kecil begini awalnya semua aplikasi.</p>
+<button class="btn" onclick="color()">Ganti Warna</button></article>
+<article class="card"><div class="big">💡</div><h3>Ide Hari Ini</h3><p id="idea">Klik tombolnya, dapat satu ide project buat diuji di sini.</p>
+<button class="btn" onclick="idea()">Minta Ide</button></article>
+<article class="card"><div class="big">🍲</div><h3>Bakso Becak</h3><p>Game warung bakso interaktif buat TikTok LIVE: gift jadi level pedas, like jadi kerupuk, follow jadi pelanggan baru.</p>
+<button class="btn" onclick="alert('Prototipenya sudah jadi, tinggal uji live dari PC. Sabar ya!')">Lihat Status</button></article>
+<article class="card"><div class="big">🧪</div><h3>Ruang Uji</h3><p>Checklist musiman, seri sungai, dan eksperimen berikutnya diuji di sini dulu. Yang lolos, pindah ke simlab.web.id.</p></article>
+<article class="card"><div class="big">🐔</div><h3>Monitor Ayam</h3><p>18 ayam kampung, telur masih ditunggu. Suatu hari nanti halaman ini yang mencatatnya.</p>
+<button class="btn" onclick="egg()">Cek Telur</button><span class="out" id="eggOut"></span></article>
+</main>
+<footer>BecakLab © 2026 · Dibuat sambil ngopi di Jember.</footer>
+<script>
+const faces=["⚀","⚁","⚂","⚃","⚄","⚅"];
+function roll(){let n=1+Math.floor(Math.random()*6);dice.textContent=faces[n-1];diceOut.textContent="Dapat "+n+(n===6?" — gas terus!":"");}
+const colors=["#fff8ea","#e8f4ff","#eafff0","#ffeef6","#f2eaff"];
+let ci=0;function color(){document.body.style.background=colors[++ci%colors.length];}
+const ideas=["Kalkulator tarif ojek lokal per kilometer.","Pencatat telur ayam harian plus grafik.","Generator caption klip otomatis 4 platform.","Simulasi antrian warung bakso jam makan siang.","Peta merchant UMKM Jember yang bisa dicari.","Kuis kenapa-kenapa buat Ruang Kenapa.","Pengingat klaim mining yang tidak berisik."];
+function idea(){document.getElementById('idea').textContent=ideas[Math.floor(Math.random()*ideas.length)];}
+function egg(){eggOut.textContent="Masih ditunggu... 🥚";}
+</script></body></html>
